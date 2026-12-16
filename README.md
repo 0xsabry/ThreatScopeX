@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License"/>
   <img src="https://img.shields.io/badge/SigmaHQ-Corpus%20Integration-blue?style=flat-square" alt="Sigma Rules"/>
   <img src="https://img.shields.io/badge/MITRE%20ATT%26CK-50%20Techniques-red?style=flat-square" alt="MITRE ATT&CK"/>
-  <img src="https://img.shields.io/badge/Detection%20Rules-55%2B%20Categories-purple?style=flat-square" alt="Detection Rules"/>
+  <img src="https://img.shields.io/badge/Detection%20Rules-57%20Categories-purple?style=flat-square" alt="Detection Rules"/>
   <img src="https://img.shields.io/badge/Enterprise%20Modules-6%20New-ff8c00?style=flat-square" alt="Enterprise Modules"/>
   <img src="https://img.shields.io/badge/Author-0xSABRY-ff1744?style=flat-square" alt="Author"/>
 </p>
@@ -40,7 +40,7 @@ ThreatScope V3.5 is a **open-source DFIR and threat detection platform** designe
 - 📡 **Live Log Monitoring** — Real-time WebSocket-based streaming with instant detection
 - 🛡️ **44 Built-in YARA Rules** — Malware signatures, webshells, exploit tools, suspicious documents, Linux threats
 - 🎯 **50 MITRE ATT&CK Techniques** — Detections mapped across 12 tactics, with MITRE reference data covering all 14 tactics
-- ⚔️ **55+ Detection Categories** — 30 new patterns including cloud attacks, cryptojacking, fileless malware, and more
+- ⚔️ **57 Detection Categories** — 30 new patterns including cloud attacks, cryptojacking, fileless malware, and more
 - 🔐 **Security Hardened** — CSP headers, rate limiting, CSRF protection, input validation, audit logging
 - 🕵️ **20 APT Groups** — 10 new groups including Volt Typhoon, Scattered Spider, LockBit, ALPHV/BlackCat
 - 🔗 **30 Correlation Rules** — 10 new rules for Linux, cloud, and advanced attack chains
@@ -126,7 +126,7 @@ ThreatScope V3.5 is a **open-source DFIR and threat detection platform** designe
 - **Built-in Test Stubs** — 20 pre-loaded tests for critical techniques when no external tests available
 
 ### 🔍 Detection Power
-- **55+ Built-in Detection Categories** — Advanced regex patterns covering cloud, Linux, network, and application attacks
+- **57 Built-in Detection Categories** — Advanced regex patterns covering cloud, Linux, network, and application attacks
 - **SigmaHQ Integration** — Auto-sync and parse 3000+ Sigma rules with full condition support
 - **YARA Scanning** — 44 built-in rules for malware, webshells, exploit tools, and suspicious documents
 - **Behavioral Chain Detection** — 15 multi-stage attack patterns with time-window correlation
@@ -320,7 +320,7 @@ ThreatscopeX/
 ├── config.py                   # Global configuration (V3 hardened)
 ├── requirements.txt            # Dependencies
 ├── core/
-│   ├── analyzer.py             # Main analysis orchestrator (55+ patterns)
+│   ├── analyzer.py             # Main analysis orchestrator (57 patterns)
 │   ├── sigma_engine.py         # Full Sigma rule parser
 │   ├── sigma_sync.py           # SigmaHQ auto-sync
 │   ├── behavioral_chain.py     # 15 multi-stage attack chains
@@ -383,7 +383,7 @@ ThreatScope V3.5 maps findings to **50 MITRE ATT&CK techniques** across **12 tac
 
 ---
 
-## 🛡️ Built-in Detection Categories (55+)
+## 🛡️ Built-in Detection Categories (57)
 
 ### Original Categories (25)
 1. Brute Force & Authentication Attacks
