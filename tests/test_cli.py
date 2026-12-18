@@ -13,6 +13,7 @@ assumed.
 """
 
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -25,11 +26,15 @@ SAMPLE_EVTX = REPO_ROOT / "sample_anyonomus login.evtx"
 
 def run_cli(*args, **kwargs):
     """Run the current CLI as a subprocess from the repository root."""
+    env = os.environ.copy()
+    env["PYTHONIOENCODING"] = "utf-8"
     return subprocess.run(
         [sys.executable, "cli.py", *args],
         cwd=REPO_ROOT,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        env=env,
         timeout=300,
         **kwargs,
     )

@@ -15,6 +15,7 @@ with a clear reason when it cannot be imported.
 import ast
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -106,12 +107,16 @@ class TestLegacyGui(unittest.TestCase):
         self.assertTrue(SAMPLE_EVTX.exists(), f"committed sample missing: {SAMPLE_EVTX}")
         with tempfile.TemporaryDirectory() as tmpdir:
             output_path = Path(tmpdir) / "legacy_report.json"
+            env = os.environ.copy()
+            env["PYTHONIOENCODING"] = "utf-8"
             result = subprocess.run(
                 [sys.executable, "ThreatscopeX.py", "-f", str(SAMPLE_EVTX),
                  "-j", str(output_path)],
                 cwd=REPO_ROOT,
                 capture_output=True,
                 text=True,
+                encoding="utf-8",
+                env=env,
                 timeout=300,
             )
             self.assertEqual(result.returncode, 0, result.stderr)

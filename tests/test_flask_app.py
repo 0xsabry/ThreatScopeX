@@ -15,6 +15,7 @@ Covers:
 import unittest
 
 from app import app
+from core.security import CSRFProtection
 
 
 class TestFlaskApp(unittest.TestCase):
@@ -41,8 +42,19 @@ class TestFlaskApp(unittest.TestCase):
             f"unexpected Content-Security-Policy: {csp!r}",
         )
 
-    def test_upload_without_file_returns_400(self):
+    def test_upload_without_csrf_token_is_rejected(self):
         response = self.client.post("/api/upload", data={})
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.get_json(), {"error": "CSRF validation failed"})
+
+    def test_upload_without_file_with_csrf_returns_400(self):
+        self.client.get("/")  # creates the session-bound token
+        with self.client.session_transaction() as session:
+            token = session[CSRFProtection.SESSION_KEY]
+        response = self.client.post(
+            "/api/upload", data={},
+            headers={CSRFProtection.HEADER_NAME: token},
+        )
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.get_json(), {"error": "No file provided"})
 

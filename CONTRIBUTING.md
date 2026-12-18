@@ -1,70 +1,40 @@
-# Contributing to ThreatScope
+# Contributing to ThreatScopeX
 
-Thank you for your interest in contributing! ThreatScope welcomes contributions from the security community.
+Thank you for your interest in contributing. ThreatScopeX welcomes useful, evidence-backed changes to its defensive analysis tooling.
 
-## How to Contribute
+## Project layout
 
-### Reporting Bugs
+- `core/analyzer.py`: current web and CLI built-in detections (`BUILTIN_PATTERNS`, 57 categories).
+- `core/correlation.py`: current correlation rules.
+- `core/behavioral_chain.py`: behavioral chains.
+- `parsers/`: current log parsers.
+- `sigma_rules/` and `yara_rules/`: local rule data.
+- `app.py` and `cli.py`: current web and command-line entry points.
+- `gui.py`: desktop interface for the current application.
+- `ThreatscopeX.py`: separate legacy single-file desktop application with its own 308-rule `PATTERNS` dictionary. Do not combine its counts with the current application.
 
-- Open an issue with a clear description
-- Include the log file type (`.log`, `.txt`, `.evtx`) and Python version
-- Attach error tracebacks if applicable
+Check for existing rules and tests before adding detections. Include representative synthetic input, expected output, and false-positive considerations. Never commit private logs, credentials, or API keys.
 
-### Adding Detection Rules
+## Changes and testing
 
-1. Fork the repository
-2. Add your rule(s) to the `PATTERNS` dictionary in `ThreatscopeX.py` (legacy desktop GUI — 308 rules). Rules for the web application belong in `BUILTIN_PATTERNS` in `core/analyzer.py` (57 patterns).
-3. Each rule must include: `patterns`, `severity`, `weight`, `category`, `desc`, `mitre`
-4. Add corresponding MITRE technique to `MITRE_DESCRIPTIONS` in `ThreatscopeX.py` if new
-5. Validate the rules with the test suite (`python -m unittest discover -s tests -v`): `tests/test_legacy.py` compiles every regex in the legacy `PATTERNS` and checks the required fields, and `tests/test_analyzer_patterns.py` does the same for the web application's `BUILTIN_PATTERNS`. There is no separate `validate_threatscope.py` script.
-6. Submit a Pull Request
+Read `SECURITY.md` before reporting a vulnerability. Do not publish sensitive vulnerability details in an issue.
 
-### Adding Sigma Rules
-
-1. Create a `.yml` file in the `sigma_rules/` directory
-2. Follow the [Sigma specification](https://github.com/SigmaHQ/sigma)
-3. Include `detection.keywords` for pattern matching
-4. Submit a Pull Request
-
-### Adding Correlation Rules
-
-1. Add to the `CORRELATION_RULES` list
-2. Include: `name`, `requires` (list of rule IDs), `severity`, `score_boost`, `desc`
-
-## Code Style
-
-- Follow PEP 8
-- Use descriptive variable names
-- Comment complex regex patterns
-- Keep new web-application code in the existing package layout (`core/`, `parsers/`, `intel/`, `ai/`, `export/`). The single-file `ThreatscopeX.py` is the legacy desktop GUI only.
-
-## Testing
-
-Before submitting, install dependencies and run the test suite from the
-repository root:
+From the repository root, install dependencies and run the same compile and test checks used by CI:
 
 ```bash
-pip install -r requirements.txt
-python -m unittest discover -s tests -v
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m compileall -q .
+python -m pytest -q
 ```
 
-The suite uses Python's standard `unittest` (no extra test framework) and
-covers:
+The test suite covers the current application's patterns, CLI, Flask routes, Sigma parsing and matching behavior, exports, and security helpers. It also checks the legacy rule dictionary and runs its CLI sample test when Tkinter is available. The GUI itself is not launched by CI.
 
-- Current detection patterns: `tests/test_analyzer_patterns.py` validates
-  the 57 patterns in `core/analyzer.py` (`BUILTIN_PATTERNS`) — required
-  fields and regex compilation.
-- Current CLI: `tests/test_cli.py` checks `cli.py --help` and
-  `analyze --help`, then runs a real offline analysis of the committed
-  sample EVTX with JSON export.
-- Flask entry point: `tests/test_flask_app.py` uses Flask's test client
-  against the real `app` object (no server is launched).
-- Legacy desktop GUI: `tests/test_legacy.py` compiles `ThreatscopeX.py`
-  and validates its own 308 legacy rules. These checks are separate and
-  do not validate `app.py` or `cli.py`; the Tkinter GUI is never launched.
+Keep documentation accurate about which application is covered, distinguish test-only/offline checks from live integrations, and describe mocks where used.
 
-CI (`.github/workflows/ci.yml`) runs the same checks on Python 3.11–3.15.
+## Code style
+
+Follow PEP 8 where practical, use descriptive names, comment complex regular expressions, and keep new web-application code in the existing packages. Do not add network access to offline analysis paths without documenting the behavior.
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the MIT License.
+Contributions are distributed under the repository's MIT license (see `LICENSE`).
