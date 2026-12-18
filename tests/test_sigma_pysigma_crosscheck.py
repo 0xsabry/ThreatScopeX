@@ -198,6 +198,15 @@ def test_b_windash_expansion_cap():
     assert _tsx_rule("F|windash", value).valid is False
 
 
+def test_b_utf16le_version_semantics():
+    """pySigma 2.x accepts utf16le; ThreatScopeX rejects a terminal transform."""
+    _, err = _parse("F|utf16le", "x")
+    if PY_SIGMA_2:
+        assert err is None
+    else:
+        assert isinstance(err, SigmaModifierError)
+    assert _tsx_rule("F|utf16le", "x").valid is False
+
 @pytest.mark.parametrize(
     "spec,exc",
     [
@@ -205,7 +214,6 @@ def test_b_windash_expansion_cap():
         ("F|startswith|re", SigmaValueError),
         ("F|endswith|re", SigmaValueError),
         ("F|frobnicate", SigmaModifierError),
-        ("F|utf16le", SigmaModifierError),
         ("F|re|z", SigmaModifierError),
         ("F|exists", SigmaTypeError),
         ("F|gt", SigmaTypeError),

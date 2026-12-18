@@ -16,8 +16,10 @@ YAML parsing does not imply pySigma matching equivalence.
 
 ## Intentional deviations from pySigma semantics
 
-Verified against pySigma 1.5.1 and 2.0.1 by
+Verified against pySigma 1.x and 2.x by
 `tests/test_sigma_pysigma_crosscheck.py`:
+
+- pySigma 1.x treats ``utf16le`` as an unknown modifier; pySigma 2.x accepts it. The cross-check branches on the detected version; ThreatScopeX rejects it as a terminal transform in either case.
 
 - **Terminal encoding modifiers** (`|wide`, `|utf16*` as the last modifier) are
   rejected. pySigma applies the transform and matches the transformed value;
