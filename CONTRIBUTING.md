@@ -1,67 +1,39 @@
 # Contributing to ThreatScopeX
 
-Thank you for your interest in contributing. ThreatScopeX welcomes contributions from the security community.
+Thank you for your interest in contributing. ThreatScopeX welcomes useful, evidence-backed changes to its defensive analysis tooling.
 
-ThreatScopeX is organized as a modular Python application (`app.py` for the web app and `cli.py` for the CLI), with `ThreatscopeX.py` also present in the repository root.
+## Project layout
 
-## Where to contribute
+- `core/analyzer.py`: current web and CLI built-in detections (`BUILTIN_PATTERNS`, 57 categories).
+- `core/correlation.py`: current correlation rules.
+- `core/behavioral_chain.py`: behavioral chains.
+- `parsers/`: current log parsers.
+- `sigma_rules/` and `yara_rules/`: local rule data.
+- `app.py` and `cli.py`: current web and command-line entry points.
+- `gui.py`: desktop interface for the current application.
+- `ThreatscopeX.py`: separate legacy single-file desktop application with its own 308-rule `PATTERNS` dictionary. Do not combine its counts with the current application.
 
-- Detection categories and analysis logic: `core/analyzer.py` (see `BUILTIN_PATTERNS`)
-- Event correlation: `core/correlation.py`
-- Behavioural chains: `core/behavioral_chain.py`
-- Legacy pattern dictionaries: `PATTERNS`, `MITRE_DESCRIPTIONS`, and `CORRELATION_RULES` in `ThreatscopeX.py`
-- Sigma rules: `sigma_rules/`
-- YARA rules: `yara_rules/`
-- Log parsers: `parsers/` (including `parsers/forensic_parsers.py`)
-- AI investigation modules: `ai/`
-- Reporting and exports: `export/`
-- Web application: `app.py`
-- CLI: `cli.py`
+Check for existing rules and tests before adding detections. Include representative synthetic input, expected output, and false-positive considerations. Never commit private logs, credentials, or API keys.
 
-Check the existing implementation before adding a new rule or feature, and avoid duplicating existing detections.
+## Changes and testing
 
-## Reporting bugs
+Read `SECURITY.md` before reporting a vulnerability. Do not publish sensitive vulnerability details in an issue.
 
-- Open an issue with a clear description.
-- Include the log file type (`.log`, `.txt`, `.evtx`) and your Python version.
-- Attach error tracebacks if applicable. Never include real credentials, API keys, or private logs.
+From the repository root, install dependencies and run the same compile and test checks used by CI:
 
-## Adding detection rules
+```bash
+python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m compileall -q .
+python -m pytest -q
+```
 
-1. Fork the repository.
-2. Add or update the rule in the relevant module above, following the structure already used there (for `ThreatscopeX.py` rules: `patterns`, `severity`, `weight`, `category`, `desc`, `mitre`).
-3. Add the corresponding MITRE technique description if it is new.
-4. Include representative input and the expected output.
-5. Submit a pull request describing the change and any false-positive considerations.
+The test suite covers the current application's patterns, CLI, Flask routes, Sigma parsing and matching behavior, exports, and security helpers. It also checks the legacy rule dictionary and runs its CLI sample test when Tkinter is available. The GUI itself is not launched by CI.
 
-## Adding Sigma rules
-
-1. Create a `.yml` file in the `sigma_rules/` directory.
-2. Follow the [Sigma specification](https://github.com/SigmaHQ/sigma).
-3. Include `detection.keywords` for pattern matching where applicable.
-4. Submit a pull request.
-
-## Adding correlation rules
-
-1. Add the rule to `core/correlation.py` (or to `CORRELATION_RULES` in `ThreatscopeX.py` if you are changing the legacy implementation), following the existing structure (`name`, `requires`, `severity`, `score_boost`, `desc`).
-2. Document which rule IDs it depends on and why.
+Keep documentation accurate about which application is covered, distinguish test-only/offline checks from live integrations, and describe mocks where used.
 
 ## Code style
 
-- Follow PEP 8 where practical.
-- Use descriptive variable names and keep modules focused.
-- Comment complex regex patterns.
-- Validate untrusted input, and do not add network calls to offline analysis paths without documenting the behaviour.
-
-## Testing
-
-A formal automated test suite is not yet established for this repository. Until one is added, document the exact commands and sample inputs you used to validate a change. As a minimum syntax check, run:
-
-```bash
-python -m py_compile app.py cli.py ThreatscopeX.py
-```
-
-and confirm any regex patterns you touched compile without errors.
+Follow PEP 8 where practical, use descriptive names, comment complex regular expressions, and keep new web-application code in the existing packages. Do not add network access to offline analysis paths without documenting the behavior.
 
 ## License
 

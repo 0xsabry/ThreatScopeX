@@ -69,6 +69,14 @@ python -m compileall -q .
 python -m pytest -q
 ```
 
+## Separate legacy application
+
+`ThreatscopeX.py` is a retained legacy desktop application with its own 308-rule pattern dictionary. Its rule count is separate from the current web/CLI application's 57 built-in detection categories. CI validates both rule sets; GUI behavior is not exercised by the headless test suite.
+
+## Author
+
+Mohamed Sabry Hamdan (`0xsabry`) · [GitHub](https://github.com/0xsabry) · [Portfolio](https://mohamed-sabry-hamdan.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/mohamed-sabry-hamdan/)
+
 ## Contributing and security reports
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change. Report vulnerabilities using the private process in [SECURITY.md](SECURITY.md); do not post sensitive details in public issues. Never include real credentials, API keys, or private logs in a contribution.
